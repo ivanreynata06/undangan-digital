@@ -1,0 +1,18 @@
+/* Tailwind v4 (template StackBlitz terbaru). Jika package.json Anda memakai tailwindcss v3,
+   ganti baris @import di bawah dengan tiga baris: @tailwind base; @tailwind components; @tailwind utilities; */
+@import "tailwindcss";
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #070d17; -webkit-font-smoothing: antialiased; }
+.font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+.font-body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 6s linear infinite; }
+.spin-slow.is-paused { animation-play-state: paused; }
+
+:focus-visible { outline: 2px solid #D4AF37; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .spin-slow { animation: none; }
+}
