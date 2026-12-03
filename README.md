@@ -1,6 +1,3 @@
-# Aurelia — Undangan Digital 3D
-`npm install && npm run dev`
-
-- Harga, fitur paket, dan tema: `src/themes.js`
-- Percantik foto: otomatis di browser; isi `REPLICATE_API_TOKEN` + `REPLICATE_VERSION` di `.env` untuk model AI
-- Pembayaran Midtrans aktif jika `MIDTRANS_SERVER_KEY` diisi (kosong = mode uji)
+# Undangan digital — React + Vite + Tailwind + Framer Motion
+`npm install && npm run dev`. Ubah isi undangan di objek `DATA` pada `src/App.jsx`. Taruh musik di `public/music.mp3`.
+Tambahkan `?to=Nama Tamu` di URL untuk menyapa tamu.
