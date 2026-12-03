@@ -17,7 +17,7 @@ m ? renderInvitation(m[1]) : renderBuilder();
 /* ================= HALAMAN PEMBUAT (siapa pun bisa buat) ================= */
 async function renderBuilder() {
   setTheme('emerald'); mountScene($('#bg'), THEMES.emerald);
-  const cfg = await api('/api/config');
+  const cfg = await api('/api/config').catch(() => ({ midtransClientKey: '', snapUrl: '', plans: { basic: 49000, premium: 99000 } }));
   app.innerHTML = `
   <header class="hero"><h1>Aurelia</h1><p>Undangan pernikahan digital 3D. Isi data, bayar, bagikan link — selesai dalam 5 menit.</p></header>
   <main class="card" id="form">

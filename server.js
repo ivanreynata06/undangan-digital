@@ -108,7 +108,7 @@ if (process.env.NODE_ENV === 'production') {
   app.use(express.static('dist'));
   app.get('*', (_, res) => res.sendFile(process.cwd() + '/dist/index.html'));
 } else {
-  const vite = await createVite({ server: { middlewareMode: true }, appType: 'spa' });
+  const vite = await createVite({ server: { middlewareMode: true, hmr: false }, appType: 'spa' });
   app.use(vite.middlewares);
 }
 app.listen(PORT, () => console.log('Jalan di port', PORT));
