@@ -109,6 +109,10 @@ if (process.env.NODE_ENV === 'production') {
   app.get('*', (_, res) => res.sendFile(process.cwd() + '/dist/index.html'));
 } else {
   const vite = await createVite({ server: { middlewareMode: true, hmr: false }, appType: 'spa' });
+  // Ganti klien HMR Vite dengan versi kosong supaya halaman tidak reload terus di StackBlitz
+  app.get('/@vite/client', (_, res) => res.type('js').send(
+    'export const createHotContext=()=>({accept(){},dispose(){},prune(){},on(){},send(){}});export const updateStyle=()=>{};export const removeStyle=()=>{};'
+  ));
   app.use(vite.middlewares);
 }
 app.listen(PORT, () => console.log('Jalan di port', PORT));
