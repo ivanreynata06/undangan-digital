@@ -6,6 +6,7 @@ import { createServer as createVite } from 'vite';
 
 const PORT = process.env.PORT || 3000;
 const DB_FILE = './data/db.json';
+fs.mkdirSync('./data', { recursive: true });
 const PLANS = { basic: 49000, premium: 99000 };               // harga (Rupiah)
 const MT_SERVER = process.env.MIDTRANS_SERVER_KEY || '';
 const MT_API = process.env.MIDTRANS_PRODUCTION === 'true'
@@ -51,6 +52,7 @@ app.post('/api/order', async (req, res) => {
   const db = load();
   db[slug] = { slug, data, plan, status: 'pending', rsvp: [], createdAt: Date.now() };
   save(db);
+  if (!MT_SERVER) return res.json({ slug, token: null }); // mode uji tanpa pembayaran
   try {
     const r = await fetch(`${MT_API}/snap/v1/transactions`, {
       method: 'POST',
